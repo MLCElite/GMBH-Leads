@@ -1,0 +1,398 @@
+<title>Musterbetrieb CRM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: Kopfleiste mit Rollenwahl, darunter Reiter; jede Rolle bekommt ihre eigene Arbeitsansicht. Farben und Schrift aus dem CENSA-CRM. */
+:root{
+  --bg:#F0F4F3;--surface:#FFFFFF;--surface-2:#F8FAF9;--surface-3:#ECF1EF;
+  --ink:#17201D;--ink-2:#47544F;--ink-3:#6F7D77;--line:#E0E7E4;
+  --brand:#0C806D;--brand-ink:#0A5546;--brand-bg:#E1F4EF;--on-brand:#FFFFFF;
+  --good:#127A56;--good-bg:#E4F3EC;--warn:#8A590C;--warn-bg:#FBEFD9;--bad:#B5334B;--bad-bg:#FBE8EC;--info:#1F63A8;--info-bg:#E7F0FA;
+  --shadow:0 1px 2px rgba(23,32,29,.04),0 10px 28px rgba(23,32,29,.07);
+  --f:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B100E;--surface:#141B18;--surface-2:#192220;--surface-3:#202B27;
+  --ink:#EAF2EF;--ink-2:#A8B6B0;--ink-3:#8A9992;--line:#28332F;
+  --brand:#38C5A8;--brand-ink:#7FDCC9;--brand-bg:#12302A;--on-brand:#06211B;
+  --good:#3FBE8A;--good-bg:#13291F;--warn:#D9A24A;--warn-bg:#2C2413;--bad:#E8788B;--bad-bg:#2E1620;--info:#6CA9E8;--info-bg:#16263B;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B100E;--surface:#141B18;--surface-2:#192220;--surface-3:#202B27;
+  --ink:#EAF2EF;--ink-2:#A8B6B0;--ink-3:#8A9992;--line:#28332F;
+  --brand:#38C5A8;--brand-ink:#7FDCC9;--brand-bg:#12302A;--on-brand:#06211B;
+  --good:#3FBE8A;--good-bg:#13291F;--warn:#D9A24A;--warn-bg:#2C2413;--bad:#E8788B;--bad-bg:#2E1620;--info:#6CA9E8;--info-bg:#16263B;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.4);color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.45;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 40px;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{margin:0;line-height:1.2}
+h2{font-size:18px;font-weight:800}
+h3{font-size:13px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.demo{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font-weight:600}
+.head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.brand small{display:block;font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0}
+.head-r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.who{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink-3)}
+select,input,textarea{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0}
+.btn{background:var(--brand);color:var(--on-brand);border:0;border-radius:9px;padding:8px 14px;font-weight:700}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.sm{padding:5px 10px;font-size:12.5px}
+
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.tabs button.on{color:var(--brand-ink);border-bottom-color:var(--brand)}
+.tabs .n{background:var(--bad-bg);color:var(--bad);border-radius:99px;padding:1px 7px;font-size:11px;margin-left:5px}
+
+.card{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px}
+.kpi b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;color:var(--ink-3)}
+.muted{color:var(--ink-3)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.info{background:var(--info-bg);color:var(--info)}.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.plain{background:var(--surface-3);color:var(--ink-2)}
+
+.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tasks li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.tasks li:first-child{border-top:0}
+.tasks .t{flex:1 1 220px;min-width:0}
+.tasks .t b{font-weight:700}
+.rowbtn{background:none;border:0;padding:0;text-align:left;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+
+.scroll{overflow-x:auto}
+.board{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:10px;min-width:1090px}
+.col{background:var(--surface-3);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col-h{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px}
+.col-h span{color:var(--ink-3);font-weight:600}
+.lead{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:left;display:flex;flex-direction:column;gap:4px;width:100%}
+.lead:hover{border-color:var(--brand)}
+.lead b{font-size:13.5px}
+.lead .meta{font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.week{grid-template-columns:1fr}}
+.day{background:var(--surface);border-radius:12px;box-shadow:var(--shadow);padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.day.today{outline:2px solid var(--brand)}
+.day h4{margin:0;font-size:13px;font-weight:800}
+.appt{background:var(--brand-bg);color:var(--brand-ink);border:0;border-radius:9px;padding:7px 9px;text-align:left;font-size:12.5px;width:100%}
+.appt b{display:block;color:var(--ink);font-size:13px}
+
+table{border-collapse:collapse;width:100%;min-width:720px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);padding:6px 10px}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:middle}
+.bar{background:var(--surface-3);border-radius:99px;height:9px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.stagebar{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;font-size:13px}
+@media(max-width:520px){.stagebar{grid-template-columns:1fr auto}.stagebar .bar{grid-column:1/-1;order:3}}
+
+dialog{border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--ink);width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(10,20,17,.55)}
+.dlg{padding:18px;display:flex;flex-direction:column;gap:14px}
+.dlg-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.facts div{background:var(--surface-2);border-radius:10px;padding:8px 10px;min-width:0;overflow-wrap:anywhere}
+.facts small{display:block;color:var(--ink-3);font-size:11.5px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.form{background:var(--surface-2);border-radius:12px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink-2);flex:1 1 160px;min-width:0}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.log span{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.note{display:flex;gap:8px}
+.note input{flex:1}
+</style>
+
+<div class="wrap">
+  <div class="demo"><span>Demo mit erfundenen Daten. Alle Namen und Zahlen sind Beispiele.</span><button class="linkbtn" data-act="reset">Demo zurücksetzen</button></div>
+  <div class="head">
+    <div class="brand"><span id="firma"></span><small id="datum"></small></div>
+    <div class="head-r">
+      <label class="who" for="ich">Angemeldet als <select id="ich"></select></label>
+      <button class="btn" data-act="neu">+ Kontakt</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <main id="view"></main>
+</div>
+<dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
+
+<script>
+/* ======================================================================
+   EINSTELLUNGEN – für einen neuen Kunden wird nur dieser Block angepasst:
+   Firmenname, Stufen des Ablaufs, Rollen, Team, Ziele.
+   ====================================================================== */
+var CFG = {
+  firma: 'Musterbetrieb Energie GmbH',
+  stufen: ['Neuer Kontakt', 'In Kontakt', 'Beratungstermin', 'Angebot offen'],
+  rollen: { tel: 'Telefon', ber: 'Beratung', gf: 'Geschäftsführung' },
+  team: [
+    { id: 'sw', name: 'Sabine Wagner', rolle: 'gf' },
+    { id: 'jh', name: 'Jana Hofer', rolle: 'tel' },
+    { id: 'lb', name: 'Lukas Brandl', rolle: 'tel' },
+    { id: 'ms', name: 'Markus Steiner', rolle: 'ber', ziel: 60000 },
+    { id: 'ek', name: 'Elif Kaya', rolle: 'ber', ziel: 60000 }
+  ],
+  quellen: ['Website', 'Empfehlung', 'Messe', 'Anzeige'],
+  liegenTage: 7
+};
+var KEY = 'crm-demo-v1';
+
+/* ---------- Datum ---------- */
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parse(s){var p=s.slice(0,10).split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+var HEUTE=(function(){var d=new Date();d.setHours(0,0,0,0);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return d})(); // am Wochenende zeigt die Demo den Montag
+var H=ymd(HEUTE);
+function wd(n){var d=new Date(HEUTE),s=n<0?-1:1;n=Math.abs(n);while(n>0){d.setDate(d.getDate()+s);if(d.getDay()!==0&&d.getDay()!==6)n--}return ymd(d)}
+function tage(a,b){return Math.round((parse(b)-parse(a))/864e5)}
+var WT=['So','Mo','Di','Mi','Do','Fr','Sa'];
+function dkurz(s){var d=parse(s);return WT[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.'}
+function tkurz(s){return dkurz(s)+' '+s.slice(11,16)}
+function eur(n){return (n||0).toLocaleString('de-AT')+' €'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function P(id){return CFG.team.filter(function(p){return p.id===id})[0]||{name:'–'}}
+
+/* ---------- Beispieldaten (immer relativ zu heute) ---------- */
+function seed(){
+  // [Name, Ort, Interesse, Stufe, Status, Wert, Telefon, Beratung, Termin(Arbeitstage,Uhrzeit), Wiedervorlage(Arbeitstage), letzte Aktivität(Arbeitstage)]
+  var S=[
+   ['Anna Gruber','Mödling','PV-Anlage 10 kWp',0,'o',0,'jh','',null,null,0],
+   ['Thomas Huber','Baden','Wärmepumpe',0,'o',0,'jh','',null,null,0],
+   ['Petra Maier','Wien 22','PV-Anlage 8 kWp',0,'o',0,'lb','',null,null,0],
+   ['Stefan Bauer','Korneuburg','PV + Speicher',0,'o',0,'lb','',null,1,-1],
+   ['Julia Wimmer','Tulln','Wallbox',0,'o',0,'jh','',null,null,-1],
+   ['Michael Pichler','Wien 13','PV-Anlage 12 kWp',1,'o',0,'jh','',null,0,-2],
+   ['Sandra Leitner','Schwechat','Wärmepumpe',1,'o',0,'jh','',null,0,-3],
+   ['Florian Eder','Klosterneuburg','PV + Speicher',1,'o',0,'lb','',null,-1,-4],
+   ['Katharina Moser','Wien 21','PV-Anlage 6 kWp',1,'o',0,'lb','',null,2,-1],
+   ['Daniel Hofmann','Gänserndorf','Speicher 10 kWh',1,'o',0,'jh','',null,3,-2],
+   ['Nicole Schwarz','Stockerau','PV-Anlage 9 kWp',1,'o',0,'lb','',null,null,-9],
+   ['Christian Fuchs','Wien 23','Wärmepumpe',1,'o',0,'jh','',null,null,-11],
+   ['Martina Berger','Perchtoldsdorf','PV + Speicher',2,'o',21500,'jh','ms',[0,'10:00'],null,-3],
+   ['Andreas Winkler','Wien 19','PV-Anlage 15 kWp',2,'o',26000,'lb','ek',[0,'15:30'],null,-2],
+   ['Lisa Brunner','Baden','Wärmepumpe',2,'o',18900,'jh','ms',[1,'09:00'],null,-1],
+   ['Patrick Lang','Wien 14','PV-Anlage 10 kWp',2,'o',16400,'lb','ek',[1,'14:00'],null,-1],
+   ['Verena Auer','Mödling','PV + Wallbox',2,'o',19800,'jh','ms',[2,'11:00'],null,-2],
+   ['Manuel Koller','Purkersdorf','Speicher 8 kWh',2,'o',8900,'lb','ms',[3,'16:00'],null,-1],
+   ['Barbara Wolf','Wien 10','PV-Anlage 7 kWp',2,'o',12700,'jh','ek',[3,'10:30'],null,-2],
+   ['Gerald Haas','Bruck/Leitha','PV + Speicher',2,'o',24300,'lb','ek',[4,'13:00'],null,0],
+   ['Sabrina Egger','Wien 17','Wärmepumpe',2,'o',17500,'jh','ek',null,null,-2,'Termin verschoben, neuer Termin offen'],
+   ['Robert Binder','Wolkersdorf','PV-Anlage 11 kWp',2,'o',18200,'lb','ms',[-1,'17:00'],null,-4],
+   ['Claudia Reiter','Wien 18','PV + Speicher',3,'o',23800,'jh','ms',null,0,-4],
+   ['Markus Lechner','Vösendorf','PV-Anlage 14 kWp',3,'o',25100,'lb','ek',null,2,-2],
+   ['Eva Schuster','Wien 12','Wärmepumpe',3,'o',19400,'jh','ek',null,-2,-7],
+   ['Johannes Kern','Gerasdorf','PV + Wallbox',3,'o',17900,'lb','ms',null,3,-1],
+   ['Monika Holzer','Wien 16','Speicher 12 kWh',3,'o',11200,'jh','ms',null,1,-3],
+   ['Bernhard Graf','Mödling','PV + Speicher',3,'g',22400,'jh','ms',null,null,-2],
+   ['Tanja Riedl','Wien 22','PV-Anlage 10 kWp',3,'g',16800,'lb','ek',null,null,-5],
+   ['Oliver Stadler','Baden','Wärmepumpe',3,'g',19900,'jh','ek',null,null,-8],
+   ['Karin Lindner','Tulln','PV-Anlage 13 kWp',3,'g',24700,'lb','ms',null,null,-12],
+   ['Helmut Kraus','Wien 11','PV + Speicher',3,'g',21300,'jh','ek',null,null,-15],
+   ['Ingrid Sommer','Schwechat','PV-Anlage 6 kWp',3,'v',10500,'lb','ms',null,null,-6,'Verloren: anderes Angebot gewählt'],
+   ['Walter Posch','Wien 15','Wärmepumpe',3,'v',18000,'jh','ek',null,null,-10,'Verloren: Projekt verschoben auf nächstes Jahr']
+  ];
+  return S.map(function(s,i){
+    var l={id:'k'+(i+1),name:s[0],ort:s[1],interesse:s[2],tel:'+43 660 555 01'+String(i+10),email:s[0].toLowerCase().replace(/ /g,'.').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue')+'@beispiel.at',
+      quelle:CFG.quellen[i%CFG.quellen.length],stufe:s[3],status:{o:'offen',g:'gewonnen',v:'verloren'}[s[4]],wert:s[5],telId:s[6],berId:s[7],
+      termin:s[8]?wd(s[8][0])+'T'+s[8][1]:null,wv:s[9]==null?null:wd(s[9]),letzte:wd(s[10]),zu:s[4]==='o'?null:wd(s[10]),log:[]};
+    l.log.push({d:wd(s[10]-6),wer:'System',text:'Kontakt angelegt (Quelle: '+l.quelle+')'});
+    if(l.stufe>=1)l.log.push({d:wd(s[10]-4),wer:P(l.telId).name,text:'Erreicht, Interesse an '+l.interesse});
+    if(l.stufe>=2)l.log.push({d:wd(s[10]-2),wer:P(l.telId).name,text:'Beratungstermin vereinbart, übergeben an '+P(l.berId).name});
+    if(l.stufe>=3)l.log.push({d:wd(s[10]-1),wer:P(l.berId).name,text:'Beratung durchgeführt, Angebot über '+eur(l.wert)});
+    if(l.status==='gewonnen')l.log.push({d:l.letzte,wer:P(l.berId).name,text:'Abschluss über '+eur(l.wert)});
+    if(s[11])l.log.push({d:l.letzte,wer:P(l.berId||l.telId).name,text:s[11]});
+    return l;
+  });
+}
+
+/* ---------- Speicher ---------- */
+var DB, ST={ich:'sw',tab:'',q:'',akt:null,form:null};
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY));if(j&&j.tag===H&&j.leads){DB=j.leads;ST.ich=j.ich||'sw';return}}catch(e){}DB=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({tag:H,ich:ST.ich,leads:DB}))}catch(e){}}
+function L(id){return DB.filter(function(l){return l.id===id})[0]}
+
+/* ---------- Regeln: wer ist dran, welche Aufgaben entstehen von selbst ---------- */
+function dran(l){return l.status!=='offen'?null:(l.stufe<=1?l.telId:l.berId)}
+function sichtbar(l){var me=P(ST.ich);return me.rolle==='gf'||l.telId===me.id||l.berId===me.id}
+function aufgaben(l){
+  if(l.status!=='offen')return[];var a=[],w=dran(l);
+  function add(sev,text,r){a.push({sev:sev,text:text,wer:w,lead:l,r:r})}
+  if(l.stufe===0){if(!l.wv||l.wv<=H)add('info','Erstanruf',2)}
+  else if(l.stufe===1){
+    if(l.wv&&l.wv<=H)add(l.wv<H?'bad':'warn',l.wv<H?'Rückruf überfällig seit '+dkurz(l.wv):'Rückruf heute',l.wv<H?0:1);
+    else if(!l.wv&&tage(l.letzte,H)>=CFG.liegenTage)add('bad','Liegen geblieben seit '+tage(l.letzte,H)+' Tagen',0);
+  } else if(l.stufe===2){
+    if(!l.termin)add('bad','Termin fehlt',0);
+    else if(l.termin.slice(0,10)===H)add('info','Termin heute '+l.termin.slice(11,16),1);
+    else if(l.termin.slice(0,10)<H)add('warn','Ergebnis eintragen (Termin war '+dkurz(l.termin)+')',1);
+  } else if(l.stufe===3){
+    if(!l.wv||l.wv<=H)add(l.wv&&l.wv<H?'bad':'warn','Angebot nachfassen',l.wv&&l.wv<H?0:1);
+  }
+  return a;
+}
+function alleAufgaben(){var a=[];DB.filter(sichtbar).forEach(function(l){a=a.concat(aufgaben(l))});return a.sort(function(x,y){return x.r-y.r})}
+function meine(){var me=P(ST.ich);return alleAufgaben().filter(function(t){return me.rolle==='gf'||t.wer===me.id})}
+function logge(l,text){l.log.push({d:H,wer:P(ST.ich).name,text:text});l.letzte=H}
+
+/* ---------- Ansichten ---------- */
+function tabsFor(){var r=P(ST.ich).rolle;var t=[['heute','Heute'],['pipeline','Pipeline'],['woche','Woche'],['kontakte','Kontakte']];if(r==='gf')t.unshift(['zahlen','Zahlen']);return t}
+function taskLi(t,mitWer){return '<li><span class="pill '+t.sev+'">'+esc(t.text)+'</span><span class="t"><button class="rowbtn" data-open="'+t.lead.id+'">'+esc(t.lead.name)+'</button> <span class="muted">· '+esc(t.lead.interesse)+' · '+esc(t.lead.ort)+'</span></span>'+(mitWer?'<span class="muted">'+esc(P(t.wer).name)+'</span>':'')+'</li>'}
+
+function vHeute(){
+  var me=P(ST.ich),a=meine(),h='';
+  if(me.rolle==='gf'){
+    h+='<div class="card"><h2>Wo hakt es heute?</h2><p class="muted" style="margin:0">Diese Aufgaben entstehen von selbst, sobald ein Termin, ein Rückruf oder eine Rückmeldung fehlt.</p></div><div class="grid2">';
+    CFG.team.filter(function(p){return p.rolle!=='gf'}).forEach(function(p){
+      var pa=a.filter(function(t){return t.wer===p.id});
+      h+='<div class="card"><h3>'+esc(p.name)+' · '+CFG.rollen[p.rolle]+' · '+pa.length+' offen</h3><ul class="tasks">'+(pa.map(function(t){return taskLi(t)}).join('')||'<li class="muted">Alles erledigt.</li>')+'</ul></div>';
+    });
+    return h+'</div>';
+  }
+  var dring=a.filter(function(t){return t.sev==='bad'}),rest=a.filter(function(t){return t.sev!=='bad'});
+  h+='<div class="grid2"><div class="card"><h2>Guten Morgen, '+esc(me.name.split(' ')[0])+'</h2><p class="muted" style="margin:0">'+a.length+' Aufgaben für heute'+(dring.length?', davon '+dring.length+' dringend':'')+'.</p>';
+  h+='<h3>Dringend</h3><ul class="tasks">'+(dring.map(function(t){return taskLi(t)}).join('')||'<li class="muted">Nichts Dringendes.</li>')+'</ul></div>';
+  h+='<div class="card"><h3>'+(me.rolle==='tel'?'Anrufliste':'Termine und Angebote')+'</h3><ul class="tasks">'+(rest.map(function(t){return taskLi(t)}).join('')||'<li class="muted">Nichts offen.</li>')+'</ul></div></div>';
+  return h;
+}
+
+function leadCard(l){
+  var a=aufgaben(l)[0];
+  return '<button class="lead" data-open="'+l.id+'"><b>'+esc(l.name)+'</b><span class="meta"><span>'+esc(l.interesse)+'</span>'+(l.wert?'<span class="num">'+eur(l.wert)+'</span>':'')+'</span><span class="meta"><span>'+(l.status==='offen'?'Dran: '+esc(P(dran(l)).name):esc(P(l.berId).name))+'</span>'+(a?'<span class="pill '+a.sev+'">'+esc(a.text.split(' (')[0].split(' seit')[0])+'</span>':(l.termin&&l.status==='offen'?'<span class="pill plain">'+tkurz(l.termin)+'</span>':''))+'</span></button>';
+}
+function vPipeline(){
+  var ls=DB.filter(sichtbar),h='<div class="scroll"><div class="board">';
+  CFG.stufen.forEach(function(s,i){
+    var c=ls.filter(function(l){return l.status==='offen'&&l.stufe===i}),sum=c.reduce(function(x,l){return x+l.wert},0);
+    h+='<div class="col"><div class="col-h">'+esc(s)+' <span>'+c.length+(sum?' · '+eur(sum):'')+'</span></div>'+c.map(leadCard).join('')+'</div>';
+  });
+  var g=ls.filter(function(l){return l.status==='gewonnen'});
+  h+='<div class="col"><div class="col-h">Abschluss <span>'+g.length+' · '+eur(g.reduce(function(x,l){return x+l.wert},0))+'</span></div>'+g.map(leadCard).join('')+'</div>';
+  return h+'</div></div>';
+}
+function vWoche(){
+  var h='<div class="week">';
+  for(var i=0;i<5;i++){
+    var d=wd(i),t=DB.filter(sichtbar).filter(function(l){return l.status==='offen'&&l.termin&&l.termin.slice(0,10)===d}).sort(function(a,b){return a.termin<b.termin?-1:1});
+    h+='<div class="day'+(i===0?' today':'')+'"><h4>'+(i===0?'Heute · ':'')+dkurz(d)+'</h4>'+(t.map(function(l){return '<button class="appt" data-open="'+l.id+'">'+l.termin.slice(11,16)+' · '+esc(P(l.berId).name)+'<b>'+esc(l.name)+'</b>'+esc(l.interesse)+', '+esc(l.ort)+'</button>'}).join('')||'<span class="muted">Keine Termine</span>')+'</div>';
+  }
+  h+='</div>';
+  var f=DB.filter(sichtbar).filter(function(l){return l.status==='offen'&&l.stufe===2&&!l.termin});
+  if(f.length)h+='<div class="card" style="margin-top:14px"><h3>Ohne Termin</h3><ul class="tasks">'+f.map(function(l){return taskLi(aufgaben(l)[0],true)}).join('')+'</ul></div>';
+  return h;
+}
+function stufeTxt(l){return l.status==='offen'?CFG.stufen[l.stufe]:(l.status==='gewonnen'?'Abschluss':'Verloren')}
+function vKontakte(){
+  var q=ST.q.toLowerCase(),ls=DB.filter(sichtbar).filter(function(l){return !q||(l.name+' '+l.ort+' '+l.interesse).toLowerCase().indexOf(q)>=0});
+  return '<div class="card"><input id="suche" type="search" placeholder="Suchen nach Name, Ort, Interesse" value="'+esc(ST.q)+'" aria-label="Kontakte durchsuchen"><div class="scroll"><table><thead><tr><th>Name</th><th>Ort</th><th>Interesse</th><th>Stufe</th><th>Dran</th><th>Nächster Schritt</th><th>Wert</th></tr></thead><tbody>'+
+   ls.map(function(l){var a=aufgaben(l)[0];return '<tr><td><button class="rowbtn" data-open="'+l.id+'">'+esc(l.name)+'</button></td><td>'+esc(l.ort)+'</td><td>'+esc(l.interesse)+'</td><td><span class="pill '+(l.status==='gewonnen'?'good':l.status==='verloren'?'plain':'info')+'">'+esc(stufeTxt(l))+'</span></td><td>'+(dran(l)?esc(P(dran(l)).name):'–')+'</td><td>'+(a?'<span class="pill '+a.sev+'">'+esc(a.text)+'</span>':l.termin&&l.status==='offen'?'Termin '+tkurz(l.termin):l.wv&&l.status==='offen'?'Wiedervorlage '+dkurz(l.wv):'–')+'</td><td class="num">'+(l.wert?eur(l.wert):'–')+'</td></tr>'}).join('')+
+   '</tbody></table></div><span class="muted">'+ls.length+' Kontakte'+(P(ST.ich).rolle==='gf'?'':' (nur eigene)')+'</span></div>';
+}
+function vZahlen(){
+  var off=DB.filter(function(l){return l.status==='offen'}),gew=DB.filter(function(l){return l.status==='gewonnen'}),verl=DB.filter(function(l){return l.status==='verloren'});
+  var pipe=off.reduce(function(x,l){return x+l.wert},0),um=gew.reduce(function(x,l){return x+l.wert},0),a=alleAufgaben();
+  var term=off.filter(function(l){return l.termin&&l.termin.slice(0,10)>=H&&l.termin.slice(0,10)<=wd(4)}).length;
+  var h='<div class="kpis"><div class="kpi"><b>'+eur(um)+'</b><span>Abschlüsse, letzte 30 Tage ('+gew.length+')</span></div><div class="kpi"><b>'+eur(pipe)+'</b><span>Offene Pipeline</span></div><div class="kpi"><b>'+Math.round(100*gew.length/(gew.length+verl.length))+' %</b><span>Abschlussquote</span></div><div class="kpi"><b>'+term+'</b><span>Termine in den nächsten 5 Tagen</span></div><div class="kpi"><b>'+a.filter(function(t){return t.sev==='bad'}).length+'</b><span>Dringende Aufgaben im Team</span></div></div>';
+  var max=Math.max.apply(null,CFG.stufen.map(function(s,i){return off.filter(function(l){return l.stufe===i}).length}));
+  h+='<div class="grid2" style="margin-top:14px"><div class="card"><h3>Kontakte je Stufe</h3>'+CFG.stufen.map(function(s,i){var c=off.filter(function(l){return l.stufe===i});return '<div class="stagebar"><span>'+esc(s)+'</span><div class="bar"><i style="width:'+Math.round(100*c.length/max)+'%"></i></div><span class="num"><b>'+c.length+'</b>'+(i>=2?' · '+eur(c.reduce(function(x,l){return x+l.wert},0)):'')+'</span></div>'}).join('')+'</div>';
+  h+='<div class="card"><h3>Beratung: Abschlüsse gegen Monatsziel</h3>'+CFG.team.filter(function(p){return p.rolle==='ber'}).map(function(p){var u=gew.filter(function(l){return l.berId===p.id}).reduce(function(x,l){return x+l.wert},0),o=off.filter(function(l){return l.berId===p.id&&l.stufe===3}).length;return '<div class="stagebar"><span><b>'+esc(p.name)+'</b><br><span class="muted">'+o+' Angebote offen</span></span><div class="bar"><i style="width:'+Math.min(100,Math.round(100*u/p.ziel))+'%"></i></div><span class="num"><b>'+eur(u)+'</b> / '+eur(p.ziel)+'</span></div>'}).join('');
+  h+='<h3 style="margin-top:6px">Telefon: vereinbarte Termine</h3>'+CFG.team.filter(function(p){return p.rolle==='tel'}).map(function(p){var n=DB.filter(function(l){return l.telId===p.id&&l.stufe>=2}).length,o=a.filter(function(t){return t.wer===p.id}).length;return '<div class="stagebar"><span><b>'+esc(p.name)+'</b><br><span class="muted">'+o+' Aufgaben offen</span></span><div class="bar"><i style="width:'+Math.min(100,n*8)+'%"></i></div><span class="num"><b>'+n+'</b> Termine</span></div>'}).join('')+'</div></div>';
+  return h;
+}
+
+/* ---------- Kontakt-Fenster ---------- */
+var AKT={
+  nr:{t:'Nicht erreicht',s:[0,1]}, rr:{t:'Erreicht, Rückruf am …',s:[0,1],f:'date'}, tv:{t:'Termin vereinbart',s:[0,1],f:'termin+ber'},
+  td:{t:'Termin durchgeführt',s:[2],f:'wert'}, vs:{t:'Verschoben',s:[2],f:'termin?'}, ab:{t:'Abgesagt',s:[2]},
+  gw:{t:'Abschluss',s:[3]}, nf:{t:'Nachgefasst, wieder am …',s:[3],f:'date'}, vl:{t:'Verloren',s:[3],f:'grund'}
+};
+function vLead(){
+  var l=L(ST.akt);if(!l)return'';var a=aufgaben(l)[0],h='';
+  h+='<div class="dlg-h"><div><h2>'+esc(l.name)+'</h2><span class="muted">'+esc(l.interesse)+' · '+esc(l.ort)+'</span></div><button class="btn ghost sm" data-act="zu">Schließen</button></div>';
+  h+='<div class="acts"><span class="pill '+(l.status==='gewonnen'?'good':l.status==='verloren'?'plain':'info')+'">'+esc(stufeTxt(l))+'</span>'+(dran(l)?'<span class="pill plain">Dran: '+esc(P(dran(l)).name)+'</span>':'')+(a?'<span class="pill '+a.sev+'">'+esc(a.text)+'</span>':'')+'</div>';
+  h+='<div class="facts"><div><small>Telefon</small>'+esc(l.tel)+'</div><div><small>E-Mail</small>'+esc(l.email)+'</div><div><small>Termin</small>'+(l.termin?tkurz(l.termin):'–')+'</div><div><small>Wiedervorlage</small>'+(l.wv?dkurz(l.wv):'–')+'</div><div><small>Wert</small>'+(l.wert?eur(l.wert):'–')+'</div><div><small>Telefon / Beratung</small>'+esc(P(l.telId).name)+' / '+esc(l.berId?P(l.berId).name:'–')+'</div></div>';
+  if(l.status==='offen'){
+    h+='<div><h3 style="margin-bottom:8px">Ergebnis eintragen</h3><div class="acts">'+Object.keys(AKT).filter(function(k){return AKT[k].s.indexOf(l.stufe)>=0}).map(function(k){return '<button class="btn '+(ST.form===k?'':'ghost ')+'sm" data-akt="'+k+'">'+AKT[k].t+'</button>'}).join('')+'</div></div>';
+    var f=ST.form&&AKT[ST.form].f;
+    if(f){
+      h+='<form class="form" id="aform">';
+      if(f==='date')h+='<label>Datum<input type="date" id="f-date" required min="'+H+'" value="'+wd(2)+'"></label>';
+      if(f.indexOf('termin')===0)h+='<label>Neuer Termin'+(f==='termin?'?' (leer lassen, wenn noch offen)':'')+'<input type="datetime-local" id="f-termin" '+(f==='termin?'?'':'required value="'+wd(2)+'T10:00"')+'></label>';
+      if(f==='termin+ber')h+='<label>Berater<select id="f-ber">'+CFG.team.filter(function(p){return p.rolle==='ber'}).map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>'}).join('')+'</select></label>';
+      if(f==='wert')h+='<label>Angebotssumme in €<input type="number" id="f-wert" required min="0" step="100" value="'+(l.wert||15000)+'"></label>';
+      if(f==='grund')h+='<label>Grund<input type="text" id="f-grund" required placeholder="z. B. anderes Angebot gewählt"></label>';
+      h+='<button class="btn" type="submit">Speichern</button></form>';
+      if(f==='termin?')h+='<span class="muted">Ohne neuen Termin entsteht automatisch die Aufgabe „Termin fehlt“.</span>';
+    }
+  }
+  h+='<div><h3 style="margin-bottom:8px">Verlauf</h3><ul class="log">'+l.log.slice().reverse().map(function(e){return '<li><span>'+dkurz(e.d)+'</span> · <b>'+esc(e.wer)+'</b>: '+esc(e.text)+'</li>'}).join('')+'</ul></div>';
+  h+='<form class="note" id="nform"><input type="text" id="f-note" placeholder="Notiz hinzufügen" aria-label="Notiz"><button class="btn ghost" type="submit">Speichern</button></form>';
+  return h;
+}
+function vNeu(){
+  return '<div class="dlg-h"><h2>Neuer Kontakt</h2><button class="btn ghost sm" data-act="zu">Schließen</button></div><form class="form" id="neuform"><label>Name<input id="n-name" required></label><label>Ort<input id="n-ort" required></label><label>Interesse<input id="n-int" required placeholder="z. B. PV-Anlage 10 kWp"></label><label>Telefon<input id="n-tel" type="tel"></label><label>Quelle<select id="n-q">'+CFG.quellen.map(function(q){return '<option>'+q+'</option>'}).join('')+'</select></label><label>Zuständig am Telefon<select id="n-wer">'+CFG.team.filter(function(p){return p.rolle==='tel'}).map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>'}).join('')+'</select></label><button class="btn" type="submit">Anlegen</button></form><span class="muted">Der Kontakt erscheint sofort als „Erstanruf“ in der Anrufliste.</span>';
+}
+function ausfuehren(k){
+  var l=L(ST.akt),g=function(id){var e=document.getElementById(id);return e?e.value:''};
+  if(k==='nr'){l.wv=wd(1);logge(l,'Nicht erreicht, neuer Versuch '+dkurz(l.wv))}
+  if(k==='rr'){l.stufe=1;l.wv=g('f-date');logge(l,'Erreicht, Rückruf am '+dkurz(l.wv))}
+  if(k==='tv'){l.stufe=2;l.termin=g('f-termin');l.berId=g('f-ber');l.wv=null;logge(l,'Beratungstermin '+tkurz(l.termin)+' vereinbart, übergeben an '+P(l.berId).name)}
+  if(k==='td'){l.stufe=3;l.termin=null;l.wert=+g('f-wert');l.wv=wd(3);logge(l,'Beratung durchgeführt, Angebot über '+eur(l.wert))}
+  if(k==='vs'){l.termin=g('f-termin')||null;logge(l,l.termin?'Termin verschoben auf '+tkurz(l.termin):'Termin verschoben, neuer Termin offen')}
+  if(k==='ab'){l.termin=null;logge(l,'Termin abgesagt')}
+  if(k==='gw'){l.status='gewonnen';l.zu=H;l.wv=null;logge(l,'Abschluss über '+eur(l.wert))}
+  if(k==='nf'){l.wv=g('f-date');logge(l,'Nachgefasst, nächster Kontakt '+dkurz(l.wv))}
+  if(k==='vl'){l.status='verloren';l.zu=H;l.wv=null;logge(l,'Verloren: '+g('f-grund'))}
+  ST.form=null;save();render();
+}
+
+/* ---------- Zeichnen und Bedienung ---------- */
+var VIEWS={zahlen:vZahlen,heute:vHeute,pipeline:vPipeline,woche:vWoche,kontakte:vKontakte};
+function render(){
+  var tabs=tabsFor();if(!tabs.some(function(t){return t[0]===ST.tab}))ST.tab=tabs[0][0];
+  var n=meine().filter(function(t){return t.sev==='bad'}).length;
+  document.getElementById('tabs').innerHTML=tabs.map(function(t){return '<button role="tab" data-tab="'+t[0]+'" class="'+(t[0]===ST.tab?'on':'')+'">'+t[1]+(t[0]==='heute'&&n?'<span class="n">'+n+'</span>':'')+'</button>'}).join('');
+  document.getElementById('view').innerHTML=VIEWS[ST.tab]();
+  var d=document.getElementById('dlg');
+  if(ST.akt){document.getElementById('dlgc').innerHTML=ST.akt==='neu'?vNeu():vLead();if(!d.open)d.showModal()}else if(d.open)d.close();
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-tab],[data-open],[data-act],[data-akt]');if(!t)return;
+  if(t.dataset.tab){ST.tab=t.dataset.tab}
+  else if(t.dataset.open){ST.akt=t.dataset.open;ST.form=null}
+  else if(t.dataset.akt){var k=t.dataset.akt;if(AKT[k].f){ST.form=ST.form===k?null:k}else{ausfuehren(k);return}}
+  else if(t.dataset.act==='zu'){ST.akt=null}
+  else if(t.dataset.act==='neu'){ST.akt='neu'}
+  else if(t.dataset.act==='reset'){try{localStorage.removeItem(KEY)}catch(x){}DB=seed();ST.akt=null}
+  render();
+});
+document.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(e.target.id==='aform')ausfuehren(ST.form);
+  if(e.target.id==='nform'){var v=document.getElementById('f-note').value.trim();if(v){logge(L(ST.akt),v);save();render()}}
+  if(e.target.id==='neuform'){var g=function(id){return document.getElementById(id).value.trim()};
+    var l={id:'k'+Date.now(),name:g('n-name'),ort:g('n-ort'),interesse:g('n-int'),tel:g('n-tel')||'–',email:'–',quelle:g('n-q'),stufe:0,status:'offen',wert:0,telId:g('n-wer'),berId:'',termin:null,wv:null,letzte:H,zu:null,log:[]};
+    DB.unshift(l);logge(l,'Kontakt angelegt (Quelle: '+l.quelle+')');ST.akt=l.id;save();render()}
+});
+document.addEventListener('input',function(e){if(e.target.id==='suche'){ST.q=e.target.value;var p=e.target.selectionStart;render();var s=document.getElementById('suche');s.focus();s.setSelectionRange(p,p)}});
+document.getElementById('dlg').addEventListener('close',function(){if(ST.akt){ST.akt=null;render()}});
+document.getElementById('dlg').addEventListener('click',function(e){if(e.target===this){ST.akt=null;render()}});
+document.getElementById('ich').addEventListener('change',function(){ST.ich=this.value;ST.tab='';save();render()});
+
+load();
+document.getElementById('firma').textContent=CFG.firma;
+document.getElementById('datum').textContent=HEUTE.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('ich').innerHTML=CFG.team.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+' · '+CFG.rollen[p.rolle]+'</option>'}).join('');
+document.getElementById('ich').value=ST.ich;
+render();
+</script>

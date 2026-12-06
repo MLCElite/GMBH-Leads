@@ -5,6 +5,8 @@ Ziel dieses Ordners: in 30 Tagen mit wenig Geld herausfinden, ob Unternehmer fü
 | Datei | Inhalt |
 |---|---|
 | `landingpage/` | Landingpage (`index.html` zum Hosten, `seite.html` ist die Quelle) |
+| `demo/` | Klickbare Demo mit erfundenen Daten (`index.html` zum Hosten, `seite.html` ist die Quelle). Der Block `CFG` oben im Skript legt Firma, Stufen, Rollen und Team fest und ist das Grundgerüst für Kundenprojekte. |
+| `fiverr.md`, `fiverr-bilder/` | Fiverr-Profil, erstes Gig und Screenshots der Demo |
 | `outreach.md` | LinkedIn-Profil, Beiträge, Nachrichten, Brief, Leitfaden fürs Erstgespräch |
 | `leads_start.csv` | Erste Adressliste für die Brief-Aktion (aus `recruiting_master.csv` gefiltert) |
 
